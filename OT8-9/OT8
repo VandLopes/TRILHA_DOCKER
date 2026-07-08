@@ -1,0 +1,60 @@
+VANDERLEI_MEDEIROS@SN-364462 MINGW64 ~/Desktop/ADS - TERCEIRÃO
+$ cd OT8
+
+VANDERLEI_MEDEIROS@SN-364462 MINGW64 ~/Desktop/ADS - TERCEIRÃO/OT8
+$ docker build -t ot8-imagem .
+[+] Building 2.0s (6/6) FINISHED                                                                                                          docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                                                      0.1s
+ => => transferring dockerfile: 86B                                                                                                                       0.0s 
+ => [internal] load metadata for docker.io/library/mysql:latest                                                                                           0.0s 
+ => [internal] load .dockerignore                                                                                                                         0.0s
+ => => transferring context: 2B                                                                                                                           0.0s 
+ => [1/1] FROM docker.io/library/mysql:latest@sha256:f0ef1d92fa650fcfa5b85f1d82bb1a56a6dd579bf256b8f8f2a5a0b1b61c8b0b                                     1.5s 
+ => => resolve docker.io/library/mysql:latest@sha256:f0ef1d92fa650fcfa5b85f1d82bb1a56a6dd579bf256b8f8f2a5a0b1b61c8b0b                                     1.3s 
+ => [auth] library/mysql:pull token for registry-1.docker.io                                                                                              0.0s
+ => exporting to image                                                                                                                                    0.2s
+ => => exporting layers                                                                                                                                   0.0s 
+ => => exporting manifest sha256:62bee4466443d61cf858b4cede113113b09f7b33540bb07a9c9cd9950a4ba874                                                         0.0s
+ => => exporting config sha256:4e7b2c8cab0b4e8c1d4202b0f58232254134c740a07f1a4dd50b697c047cd244                                                           0.0s 
+ => => exporting attestation manifest sha256:15b1e7532ff025d5990b587f054baef1ed8656327bb7fbd24bda889bc28594b2                                             0.0s 
+ => => exporting manifest list sha256:2fea203caa06061de6f3e0e0bf35112d028eb708c2336b1d8cd9ac8bba74fcff                                                    0.0s 
+ => => naming to docker.io/library/ot8-imagem:latest                                                                                                      0.0s 
+ => => unpacking to docker.io/library/ot8-imagem:latest                                                                                                   0.0s 
+
+VANDERLEI_MEDEIROS@SN-364462 MINGW64 ~/Desktop/ADS - TERCEIRÃO/OT8
+$ docker images
+REPOSITORY        TAG       IMAGE ID       CREATED       SIZE
+ot6-web           latest    3c3f3419a0a4   6 days ago    238MB
+ot5-web           latest    d53631fb1f3d   11 days ago   237MB
+ot8-imagem        latest    2fea203caa06   2 weeks ago   1.29GB
+mysql             latest    f0ef1d92fa65   2 weeks ago   1.29GB
+bemvindo_docker   latest    b9bea7fbc835   4 weeks ago   13MB
+alpine            latest    5b10f432ef3d   4 weeks ago   13MB
+hello-world       latest    f9078146db2e   8 weeks ago   20.4kB
+mysql             5.7       4bc6bc963e6d   2 years ago   689MB
+
+VANDERLEI_MEDEIROS@SN-364462 MINGW64 ~/Desktop/ADS - TERCEIRÃO/OT8
+$ docker rmi 2fea203caa06
+Untagged: ot8-imagem:latest
+Deleted: sha256:2fea203caa06061de6f3e0e0bf35112d028eb708c2336b1d8cd9ac8bba74fcff
+
+
+_____________________________
+
+4 - Explique como o cache de camadas do Docker acelera a construção de imagens. 
+
+O cache de camadas acelera a construção de imagens porque o Docker reutiliza camadas de builds anteriores que não sofreram alterações
+. Em vez de executar cada instrução do Dockerfile do zero, o Docker verifica se a linha e o contexto permanecem os mesmos; se sim, ele utiliza a versão já salva em disco, economizando tempo e processamento
+.
+
+_________________________________________________________
+
+VANDERLEI_MEDEIROS@SN-364462 MINGW64 ~/Desktop/ADS - TERCEIRÃO/OT8
+$ docker tag bemvindo_docker:latest vandlopes/bemvindo_docker:latest
+
+VANDERLEI_MEDEIROS@SN-364462 MINGW64 ~/Desktop/ADS - TERCEIRÃO/OT8
+$ docker push vandlopes/bemvindo_docker:latest
+The push refers to repository [docker.io/vandlopes/bemvindo_docker]
+6a0ac1617861: Mounted from library/alpine
+fb091fbba5f1: Pushed
+latest: digest: sha256:b9bea7fbc83556a41a555945a8a4c498a4ec22538d2fff207a0d95a8073dd5a5 size: 855

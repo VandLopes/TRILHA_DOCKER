@@ -1,0 +1,48 @@
+Criar container com volume = docker run -d -v "C:/Users/VANDERLEI_MEDEIROS/Desktop/ADS - TERCEIRÃO/OT6/data:/data" alpine sh -c "touch /data/test.txt && sleep 1000"
+
+
+| Parte        | Função                |
+| ------------ | --------------------- |
+| `docker run` | cria container        |
+| `-d`         | roda em segundo plano |
+| `-v`         | cria volume           |
+| `alpine`     | imagem Linux leve     |
+| `touch`      | cria arquivo          |
+| `sleep 1000` | mantém container vivo |
+
+Ver containers ativos = docker ps
+
+Remover container = docker rm -f ID_DO_CONTAINER
+
+3. Explique por que volumes são essenciais em ambientes de produção.
+
+R:Volumes são essenciais em ambientes de produção porque garantem a persistência dos dados das aplicações. Como os containers são temporários e podem ser removidos, reiniciados ou recriados a qualquer momento, os dados salvos apenas dentro deles podem ser perdidos. Os volumes permitem armazenar informações fora do container, mantendo os dados seguros mesmo após alterações ou falhas no ambiente.
+
+_____________________________________
+
+$ docker run -d --name container1 --network my-network alpine sleep 1000
+c1218625fe86e6d33c64cf4b19352ff0224d28cb2975f05a11b76b2c0e0b8fc6
+
+VANDERLEI_MEDEIROS@SN-364462 MINGW64 ~/Desktop/ADS - TERCEIRÃO
+$ docker run -d --name container2 --network my-network alpine sleep 1000
+929ddc5bac6e7ce310e686181e98c67e1807dda26286173cf7659f1f47b5db11
+
+
+1 - Verificação de conectividade: Em redes personalizadas (criadas pelo usuário), o Docker habilita automaticamente a resolução de nomes via DNS interno
+. Isso significa que o container1 pode alcançar o container2 simplesmente enviando pacotes para o endereço http://container2, sem precisar conhecer o IP interno dinâmico
+. Para verificar essa conexão, utiliza-se o comando ping de dentro de um dos contêineres em execução
+.
+2 - Função das redes Docker: A principal função é o isolamento e a segurança
+. Elas permitem:
+Separar aplicações que não devem se comunicar (ex: rede de produção vs. rede de teste).
+Permitir comunicação direta apenas entre serviços que dependem um do outro
+.
+Organizar a arquitetura de microserviços em múltiplos contêineres de forma estruturada
+.
+3 - Principais tipos de redes (Drivers):
+bridge: É o driver padrão. Cria uma rede privada dentro de um único host (sua máquina). Os contêineres nessa rede podem falar entre si, mas estão isolados da rede externa, a menos que portas sejam mapeadas
+.
+host: Remove o isolamento de rede entre o contêiner e o computador real. O contêiner utiliza diretamente a interface de rede do host, compartilhando seu IP e portas
+.
+overlay: É utilizada para conectar contêineres que estão rodando em múltiplos hosts diferentes (frequentemente usada em clusters Docker Swarm), permitindo que se comuniquem como se estivessem na mesma máquina
+.

@@ -1,0 +1,16 @@
+# Entrar na pasta do projeto
+cd "C:\Users\VANDERLEI_MEDEIROS\Desktop\ADS - TERCEIRÃO\OT10"
+# Subir os containers e criar a imagem do PHP
+docker compose up -d --build
+# Verificar containers em execução
+docker ps
+# Ver containers do compose
+docker compose ps
+# Derrubar os containers
+docker compose down
+# Subir novamente os containers
+docker compose up -d --build
+# Verificar novamente os containers
+docker ps
+# Acessar no navegador
+http://localhost:8080
